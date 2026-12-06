@@ -13,11 +13,10 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,"Geeza Pro","SF Arabic","Arial Rounded MT Bold",Tahoma,Arial,sans-serif;background:#fff6d6;color:#2f2a24}
-#app{height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);max-width:520px;margin:auto}
-.top{display:flex;justify-content:space-between;align-items:center;height:56px;font-size:28px}
-.stars span{display:inline-block;opacity:.22;filter:grayscale(1);transition:opacity .4s,transform .5s cubic-bezier(.34,1.56,.64,1),filter .4s}
-.stars span.on{opacity:1;filter:none;transform:scale(1.25)}
-.screen{flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+#app{height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);max-width:520px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;height:52px;font-size:26px;flex:none}
+.cnt{font-size:20px;font-weight:800;color:#a0702a;display:flex;align-items:center;gap:6px}
+.screen{flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;min-height:0}
 .screen.show{display:flex;animation:enter .28s ease-out both}
 @keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .spring{animation:spring .7s cubic-bezier(.34,1.56,.64,1) both}
@@ -26,44 +25,61 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,"Geeza 
 .imgP{width:140px;height:140px;object-fit:contain;pointer-events:none}
 .word{font-size:40px;font-weight:800}
 .ar{font-size:30px;color:#6b6258;line-height:1.5}
-.btn{border:0;border-radius:30px;background:#2fb44f;color:#fff;font:inherit;font-weight:800;font-size:30px;padding:18px 40px;min-height:76px;box-shadow:0 6px 0 #1f8a3a;touch-action:manipulation;transition:transform .12s,box-shadow .12s,filter .12s}
+.btn{border:0;border-radius:30px;background:#2fb44f;color:#fff;font:inherit;font-weight:800;font-size:28px;padding:16px 36px;min-height:70px;box-shadow:0 6px 0 #1f8a3a;touch-action:manipulation;transition:transform .12s,box-shadow .12s,filter .12s}
 .btn:active{transform:translateY(5px) scale(.96);box-shadow:0 1px 0 #1f8a3a;filter:brightness(1.08)}
 .btn.blue{background:#3b82f6;box-shadow:0 6px 0 #2459b3}
-.q{font-size:32px;font-weight:800;min-height:84px;line-height:1.5;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
-.q img{width:64px;height:64px;object-fit:contain}
+.btn.sm{font-size:22px;min-height:56px;padding:12px 26px;border-radius:24px;box-shadow:0 5px 0 #1f8a3a}
+.q{font-size:30px;font-weight:800;min-height:80px;line-height:1.5;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.q img{width:60px;height:60px;object-fit:contain}
 .opts{display:flex;gap:12px;width:100%;justify-content:center}
-.opt{position:relative;flex:1;min-height:160px;max-width:160px;border:0;border-radius:28px;background:#fff;box-shadow:0 6px 0 #e3d49a;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;touch-action:manipulation;transition:transform .14s,background .2s,box-shadow .2s,opacity .25s}
+.opt{position:relative;flex:1;min-height:150px;max-width:160px;border:0;border-radius:28px;background:#fff;box-shadow:0 6px 0 #e3d49a;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;touch-action:manipulation;transition:transform .14s,background .2s,box-shadow .2s,opacity .25s}
 .opt:active{transform:scale(.93)}
-.opt img{width:92px;height:92px;object-fit:contain;pointer-events:none}
-.opt .t{font-size:22px;font-weight:800}
+.opt img{width:88px;height:88px;object-fit:contain;pointer-events:none}
+.opt .t{font-size:20px;font-weight:800}
 .opt.good{background:#c9f5d2;box-shadow:0 6px 0 #2fb44f;transform:scale(1.06)}
 .opt.good::after{content:"✓";position:absolute;top:-10px;right:-8px;width:40px;height:40px;border-radius:50%;background:#2fb44f;color:#fff;font-size:26px;font-weight:900;line-height:40px;animation:spring .45s cubic-bezier(.34,1.56,.64,1) both}
 .opts.done .opt:not(.good){opacity:.35;pointer-events:none}
 .opt.shake{animation:sh .45s}
 @keyframes sh{20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
-.msg{font-size:34px;font-weight:800;min-height:56px;line-height:1.5;color:#2a7a41}
+.msg{font-size:32px;font-weight:800;min-height:52px;line-height:1.5;color:#2a7a41}
 .msg.soft{color:#a0702a}
 .bounce{animation:bn 1.6s ease-in-out infinite}
 @keyframes bn{50%{transform:translateY(-10px)}}
 .conf{position:fixed;top:-20px;width:10px;height:14px;border-radius:3px;pointer-events:none;animation:fall 1.9s ease-in forwards;z-index:9}
 .conf.r{border-radius:50%;width:11px;height:11px}
 @keyframes fall{to{transform:translateY(105vh) rotate(420deg);opacity:.9}}
-.dots{display:flex;gap:8px}.dots i{width:14px;height:14px;border-radius:50%;background:#e0d3a0;transition:background .3s,transform .3s}.dots i.on{background:#2fb44f;transform:scale(1.2)}
-.mute{background:none;border:0;font-size:30px;width:56px;height:56px;transition:transform .12s}.mute:active{transform:scale(.85)}
-.ver{position:fixed;bottom:6px;left:0;right:0;text-align:center;font-size:12px;color:#b5aa8a}
+.dots{display:flex;gap:8px}.dots i{width:13px;height:13px;border-radius:50%;background:#e0d3a0;transition:background .3s,transform .3s}.dots i.on{background:#2fb44f;transform:scale(1.2)}
+.mute{background:none;border:0;font-size:28px;width:52px;height:52px;transition:transform .12s}
+.mute:active{transform:scale(.85)}
+.ver{position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:#b5aa8a;pointer-events:none}
+/* home */
+#s-home{justify-content:flex-start;padding-top:4px;gap:10px}
+.title{font-size:44px;font-weight:900;color:#e8453c;letter-spacing:1px}
+.sub{font-size:22px;color:#6b6258;margin-top:-6px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 2px 12px;flex:1;align-content:start}
+.lb{position:relative;border:0;background:#fff;border-radius:20px;box-shadow:0 4px 0 #e3d49a;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:4px;touch-action:manipulation;transition:transform .12s,box-shadow .12s}
+.lb:active{transform:translateY(4px) scale(.95);box-shadow:0 0 0 #e3d49a}
+.lb img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.lb .st{position:absolute;top:-6px;right:-4px;font-size:19px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25));opacity:0;transform:scale(.3);transition:opacity .3s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.lb.done .st{opacity:1;transform:none}
+.lb.done{background:#f2fff3;box-shadow:0 4px 0 #9fdcaa}
+.topbar{display:flex;gap:10px;width:100%;justify-content:center;flex:none}
+.back{position:absolute;top:10px;left:12px;background:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:24px;box-shadow:0 4px 0 #e3d49a;touch-action:manipulation}
+.back:active{transform:translateY(3px);box-shadow:none}
+#s-intro,#s-q{position:relative}
 </style></head><body>
 <div id="app">
- <div class="top"><button class="mute" id="mute" aria-label="sound">🔊</button><div class="stars" id="stars"><span>⭐</span><span>⭐</span><span>⭐</span></div></div>
+ <div class="top"><button class="mute" id="mute" aria-label="sound">🔊</button><div class="cnt" id="cnt">⭐ <span id="cntn">0</span>/26</div></div>
 
  <div class="screen show" id="s-home">
-  <img class="imgL bounce" id="home-a" src="icons/a_letter.png" alt="" style="width:130px;height:130px"><img class="imgL bounce" src="icons/cat.png" alt="" style="width:130px;height:130px;animation-delay:.3s">
-  <div class="word" style="font-size:56px;color:#e8453c">ABC Kids</div>
-  <div class="ar">تعلّم الحروف الإنجليزية</div>
-  <button class="btn" id="start">▶ Play</button>
-  <div class="ver">v5 · 3D icons · recorded voice</div>
+  <div class="title">ABC Kids</div>
+  <div class="sub">اختار حرف واتعلمه</div>
+  <div class="topbar"><button class="btn sm" id="all">العب من الأول ▶</button></div>
+  <div class="grid" id="grid"></div>
  </div>
 
  <div class="screen" id="s-intro">
+  <button class="back" id="back1">↩</button>
   <div id="i-letter"></div>
   <div id="i-pic"></div>
   <div class="word" id="i-word"></div>
@@ -73,6 +89,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,"Geeza 
  </div>
 
  <div class="screen" id="s-q">
+  <button class="back" id="back2">↩</button>
   <div class="dots" id="dots"></div>
   <div class="q" id="q"></div>
   <div class="opts" id="opts"></div>
@@ -80,27 +97,56 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,"Geeza 
  </div>
 
  <div class="screen" id="s-done">
-  <div class="word bounce" style="font-size:44px;color:#e8453c">أحسنت!</div>
-  <svg id="ribbon" class="spring" viewBox="0 0 200 240" width="230" height="276">
+  <div class="word bounce" style="font-size:42px;color:#e8453c">أحسنت!</div>
+  <svg id="ribbon" class="spring" viewBox="0 0 200 240" width="210" height="252">
    <path d="M55 150 L30 235 L70 215 L90 238 L105 150Z" fill="#e8453c"/>
    <path d="M145 150 L170 235 L130 215 L110 238 L95 150Z" fill="#c4322a"/>
    <circle cx="100" cy="95" r="82" fill="#ffd23f" stroke="#f0a500" stroke-width="8"/>
    <circle cx="100" cy="95" r="62" fill="#fff3b0" stroke="#f0a500" stroke-width="3"/>
-   <text x="100" y="92" text-anchor="middle" font-size="46" font-weight="900" fill="#e8453c" font-family="Arial">ABC</text>
-   <text x="100" y="125" text-anchor="middle" font-size="30">⭐⭐⭐</text>
+   <text x="100" y="92" text-anchor="middle" font-size="44" font-weight="900" fill="#e8453c" font-family="Arial">ABC</text>
+   <text x="100" y="126" text-anchor="middle" font-size="26">⭐⭐⭐</text>
   </svg>
-  <div class="ar">خدت ٣ نجوم</div>
-  <button class="btn" id="again">Play again 🔁</button>
+  <div class="ar" id="doneTxt">خلصت كل الحروف!</div>
+  <button class="btn" id="again">العب من الأول 🔁</button>
+  <button class="btn blue sm" id="home">الرئيسية 🏠</button>
  </div>
+ <div class="ver">v6 · 3D icons · recorded voice</div>
 </div>
 <script>
 const DATA=[
  {L:'A',w:'Apple',pic:'icons/apple.png',let:'icons/a_letter.png',ar:'تفاحة'},
  {L:'B',w:'Ball',pic:'icons/ball.png',let:'icons/b_letter.png',ar:'كرة'},
- {L:'C',w:'Cat',pic:'icons/cat.png',let:'icons/c_letter.png',ar:'قطة'}];
+ {L:'C',w:'Cat',pic:'icons/cat.png',let:'icons/c_letter.png',ar:'قطة'},
+ {L:'D',w:'Dog',pic:'icons/dog.png',let:'icons/d_letter.png',ar:'كلب'},
+ {L:'E',w:'Elephant',pic:'icons/elephant.png',let:'icons/e_letter.png',ar:'فيل'},
+ {L:'F',w:'Fish',pic:'icons/fish.png',let:'icons/f_letter.png',ar:'سمكة'},
+ {L:'G',w:'Grapes',pic:'icons/grapes.png',let:'icons/g_letter.png',ar:'عنب'},
+ {L:'H',w:'Hat',pic:'icons/hat.png',let:'icons/h_letter.png',ar:'قبعة'},
+ {L:'I',w:'Ice cream',pic:'icons/icecream.png',let:'icons/i_letter.png',ar:'آيس كريم'},
+ {L:'J',w:'Juice',pic:'icons/juice.png',let:'icons/j_letter.png',ar:'عصير'},
+ {L:'K',w:'Kite',pic:'icons/kite.png',let:'icons/k_letter.png',ar:'طائرة ورقية'},
+ {L:'L',w:'Lion',pic:'icons/lion.png',let:'icons/l_letter.png',ar:'أسد'},
+ {L:'M',w:'Moon',pic:'icons/moon.png',let:'icons/m_letter.png',ar:'قمر'},
+ {L:'N',w:'Nest',pic:'icons/nest.png',let:'icons/n_letter.png',ar:'عش'},
+ {L:'O',w:'Orange',pic:'icons/orange.png',let:'icons/o_letter.png',ar:'برتقالة'},
+ {L:'P',w:'Pen',pic:'icons/pen.png',let:'icons/p_letter.png',ar:'قلم'},
+ {L:'Q',w:'Queen',pic:'icons/queen.png',let:'icons/q_letter.png',ar:'ملكة'},
+ {L:'R',w:'Rabbit',pic:'icons/rabbit.png',let:'icons/r_letter.png',ar:'أرنب'},
+ {L:'S',w:'Sun',pic:'icons/sun.png',let:'icons/s_letter.png',ar:'شمس'},
+ {L:'T',w:'Tree',pic:'icons/tree.png',let:'icons/t_letter.png',ar:'شجرة'},
+ {L:'U',w:'Umbrella',pic:'icons/umbrella.png',let:'icons/u_letter.png',ar:'شمسية'},
+ {L:'V',w:'Van',pic:'icons/van.png',let:'icons/v_letter.png',ar:'عربية فان'},
+ {L:'W',w:'Watch',pic:'icons/watch.png',let:'icons/w_letter.png',ar:'ساعة'},
+ {L:'X',w:'Xylophone',pic:'icons/xylophone.png',let:'icons/x_letter.png',ar:'إكسيليفون'},
+ {L:'Y',w:'Yoyo',pic:'icons/yoyo.png',let:'icons/y_letter.png',ar:'يويو'},
+ {L:'Z',w:'Zebra',pic:'icons/zebra.png',let:'icons/z_letter.png',ar:'حمار وحشي'}];
 const COLORS=['#e8453c','#3b82f6','#2fb44f','#ffd23f'];
-let ctx=null,muted=false,idx=0,step=0,stars=0,locked=false;
+const KEY='abckids_stars_v1';
+let ctx=null,muted=false,idx=0,step=0,locked=false,mode='single',queue=[];
+let stars={};
+try{stars=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){stars={}}
 const $=id=>document.getElementById(id);
+function saveStars(){try{localStorage.setItem(KEY,JSON.stringify(stars))}catch(e){}}
 function ac(){try{if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume()}catch(e){}return ctx}
 function tone(f,t0,d,type='sine',v=.2){const c=ac();if(!c||muted)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;o.connect(g);g.connect(c.destination);const t=c.currentTime+t0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.05)}
 function clap(t0,n){const c=ac();if(!c||muted)return;for(let i=0;i<n;i++){const len=c.sampleRate*.06,b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);for(let k=0;k<len;k++)d[k]=(Math.random()*2-1)*Math.pow(1-k/len,3);const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=1800+Math.random()*1500;const g=c.createGain();g.gain.value=.5;s.connect(f);f.connect(g);g.connect(c.destination);s.start(c.currentTime+t0+i*.08+Math.random()*.05)}}
@@ -114,32 +160,58 @@ function say(list,delay=0){stopVoice();if(muted)return;const my=seqId;let i=0;
  setTimeout(next,delay)}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('show'));const e=$(id);void e.offsetWidth;e.classList.add('show')}
 function confetti(n=16){for(let i=0;i<n;i++){const d=document.createElement('div');d.className='conf'+(i%3===0?' r':'');d.style.background=COLORS[i%4];d.style.left=(5+Math.random()*90)+'vw';d.style.animationDelay=(Math.random()*.5)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),2800)}}
-function setStars(){[...$('stars').children].forEach((s,i)=>s.classList.toggle('on',i<stars))}
 function img(src,cls){return '<img class="'+cls+'" src="'+src+'" alt="">'}
-function intro(){const d=DATA[idx];step=0;
+/* ---------- home grid ---------- */
+function buildGrid(){const g=$('grid');g.innerHTML='';
+ DATA.forEach((d,i)=>{const b=document.createElement('button');b.className='lb'+(stars[d.L]?' done':'');
+  b.innerHTML='<img src="'+d.let+'" alt="'+d.L+'"><span class="st">⭐</span>';b.onclick=()=>{ac();startLevel(i,'single')};g.appendChild(b)})}
+function updateCount(){const n=Object.keys(stars).filter(k=>stars[k]).length;$('cntn').textContent=n;
+ [...$('grid').children].forEach((b,i)=>b.classList.toggle('done',!!stars[DATA[i].L]))}
+function goHome(){stopVoice();updateCount();show('s-home')}
+/* ---------- level flow ---------- */
+function startLevel(i,m){mode=m;queue=[];idx=i;intro()}
+function startAll(){ac();mode='all';queue=DATA.map((_,i)=>i);nextLevel()}
+function nextLevel(){if(!queue.length){finishAll();return}idx=queue.shift();intro()}
+function preloadLevel(i){const d=DATA[i];const a=new Image();a.src=d.pic;const b=new Image();b.src=d.let;
+ [d.L.toLowerCase()+'_name',d.L.toLowerCase()+'_phrase'].forEach(n=>{try{const au=new Audio();au.preload='auto';au.src='audio/'+n+'.mp3'}catch(e){}})}
+function intro(){const d=DATA[idx];step=0;preloadLevel(idx);
  $('i-letter').innerHTML=img(d.let,'imgL spring');
  $('i-pic').innerHTML='<img class="imgP spring" style="animation-delay:.12s" src="'+d.pic+'" alt="">';
  $('i-word').textContent=d.L+' is for '+d.w;$('i-ar').textContent=d.ar;show('s-intro');
  say([d.L.toLowerCase()+'_name',d.L.toLowerCase()+'_phrase'],300)}
 function shuffle(a){return a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
+function options(){const others=DATA.filter((x,i)=>i!==idx);const pick=shuffle(others).slice(0,2);return shuffle([DATA[idx]].concat(pick))}
 function question(){const d=DATA[idx];locked=false;$('msg').textContent='';$('msg').className='msg';
  const dots=$('dots');dots.innerHTML='<i></i><i></i>';[...dots.children].forEach((x,i)=>x.classList.toggle('on',i<step));
  const o=$('opts');o.innerHTML='';o.className='opts';let items;
  if(step===0){$('q').textContent='مين فيهم يبدأ بحرف '+d.L+'؟';say(['q1_ar',d.L.toLowerCase()+'_name'],200);
-  items=shuffle(DATA).map(x=>({ok:x===d,html:img(x.pic,'')+'<span class="t">'+x.w+'</span>'}))}
+  items=options().map(x=>({ok:x===d,html:img(x.pic,'')+'<span class="t">'+x.w+'</span>'}))}
  else{$('q').innerHTML=img(d.pic,'')+'<span>الكلمة دي تبدأ بأنهي حرف؟</span>';say(['q2_ar'],200);
-  items=shuffle(DATA).map(x=>({ok:x===d,html:img(x.let,'')}))}
+  items=options().map(x=>({ok:x===d,html:img(x.let,'')}))}
  items.forEach(it=>{const b=document.createElement('button');b.className='opt spring';b.innerHTML=it.html;b.onclick=()=>pick(b,it);o.appendChild(b)});show('s-q')}
 function pick(b,it){if(locked)return;ac();
  if(it.ok){locked=true;b.classList.add('good');$('opts').classList.add('done');$('msg').textContent='برافو عليك!';cheer();confetti();say(['praise'],450);
-  setTimeout(()=>{step++;if(step<2)question();else{stars++;setStars();idx++;if(idx<DATA.length){intro()}else{finish()}}},2200)}
+  setTimeout(()=>{step++;if(step<2)question();else doneLevel()},2200)}
  else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('msg').className='msg soft';$('msg').textContent='حاول تاني';oops();say(['retry'],350)}}
-function finish(){show('s-done');fanfare();confetti(24);say(['done'],1500)}
-$('start').onclick=()=>{ac();try{player.src='audio/a_name.mp3';player.play().then(()=>player.pause()).catch(()=>{})}catch(e){}idx=0;stars=0;setStars();intro()};
+function doneLevel(){const d=DATA[idx];if(!stars[d.L]){stars[d.L]=1;saveStars()}
+ if(mode==='all'){if(queue.length)nextLevel();else finishAll()}else goHome()}
+function finishAll(){stopVoice();show('s-done');fanfare();confetti(26);
+ const n=Object.keys(stars).filter(k=>stars[k]).length;
+ $('doneTxt').textContent=n>=26?'مبروك! خلصت كل الحروف الـ26':'خلصت الحروف كلها! خدت '+n+' نجمة';
+ say(['done'],1200)}
+/* ---------- buttons ---------- */
 $('go').onclick=()=>{ac();question()};
 $('hear').onclick=()=>{ac();say([DATA[idx].L.toLowerCase()+'_phrase'])};
-$('again').onclick=()=>{ac();idx=0;stars=0;setStars();intro()};
+$('back1').onclick=()=>goHome();
+$('back2').onclick=()=>goHome();
+$('all').onclick=()=>startAll();
+$('again').onclick=()=>{ac();startAll()};
+$('home').onclick=()=>goHome();
 $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔇':'🔊';if(muted)stopVoice()};
+/* ---------- boot ---------- */
+buildGrid();updateCount();
+/* preload the 26 letter icons first, one by one, so the grid fills in quickly */
+(function preLetters(){let i=0;const step=()=>{if(i>=DATA.length)return;const im=new Image();im.src=DATA[i].let;i++;setTimeout(step,60)};step()})();
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}});navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}
 document.addEventListener('gesturestart',e=>e.preventDefault());
 </script></body></html>
