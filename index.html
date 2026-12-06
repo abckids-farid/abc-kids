@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#fff6d6">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-512.png">
+<meta name="apple-mobile-web-app-title" content="ABC Kids">
+<title>ABC Kids</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;font-family:"Arial Rounded MT Bold",-apple-system,Helvetica,Arial,sans-serif;background:#fff6d6;color:#333}
+#app{height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);max-width:520px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;height:56px;font-size:28px}
+.stars span{opacity:.25;transition:.4s}.stars span.on{opacity:1;transform:scale(1.2)}
+.screen{flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+.screen.show{display:flex}
+.big{font-size:150px;line-height:1;color:#e8453c;text-shadow:0 6px 0 #f6b3ae;font-weight:900}
+.pic{font-size:110px;line-height:1}
+.word{font-size:40px;font-weight:900}
+.ar{font-size:26px;color:#777}
+.btn{border:0;border-radius:28px;background:#2fb44f;color:#fff;font:inherit;font-size:30px;padding:20px 40px;min-height:76px;box-shadow:0 7px 0 #1f8a3a;touch-action:manipulation}
+.btn:active{transform:translateY(5px);box-shadow:0 2px 0 #1f8a3a}
+.btn.blue{background:#3b82f6;box-shadow:0 7px 0 #2459b3}
+.q{font-size:30px;font-weight:900;min-height:80px}
+.opts{display:flex;gap:12px;width:100%;justify-content:center}
+.opt{flex:1;min-height:150px;max-width:160px;border:0;border-radius:26px;background:#fff;box-shadow:0 7px 0 #d9c98a;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;touch-action:manipulation}
+.opt:active{transform:translateY(4px)}
+.opt .e{font-size:68px;line-height:1}.opt .t{font-size:22px}
+.opt .L{font-size:84px;color:#3b82f6;font-weight:900;line-height:1}
+.opt.good{background:#b9f3c4;box-shadow:0 7px 0 #2fb44f}
+.opt.shake{animation:sh .45s}
+@keyframes sh{20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.msg{font-size:30px;font-weight:900;min-height:44px}
+.pop{animation:pop .6s}
+@keyframes pop{0%{transform:scale(.3)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.bounce{animation:bn 1s infinite}
+@keyframes bn{50%{transform:translateY(-14px)}}
+.conf{position:fixed;top:-40px;font-size:34px;pointer-events:none;animation:fall 2.2s linear forwards;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.dots{display:flex;gap:8px}.dots i{width:14px;height:14px;border-radius:50%;background:#e0d3a0}.dots i.on{background:#2fb44f}
+.mute{background:none;border:0;font-size:30px;width:56px;height:56px}
+</style></head><body>
+<div id="app">
+ <div class="top"><button class="mute" id="mute" aria-label="sound">🔊</button><div class="stars" id="stars"><span>⭐</span><span>⭐</span><span>⭐</span></div></div>
+
+ <div class="screen show" id="s-home">
+  <div class="pic bounce">🦁</div>
+  <div class="big" style="font-size:64px;text-shadow:0 4px 0 #f6b3ae">ABC Kids</div>
+  <div class="ar">تعلّم الحروف الإنجليزية</div>
+  <button class="btn" id="start">▶ Play</button>
+ </div>
+
+ <div class="screen" id="s-intro">
+  <div class="big" id="i-letter"></div>
+  <div class="pic pop" id="i-pic"></div>
+  <div class="word" id="i-word"></div>
+  <div class="ar" id="i-ar"></div>
+  <button class="btn blue" id="hear">🔊 Listen</button>
+  <button class="btn" id="go">Next ➜</button>
+ </div>
+
+ <div class="screen" id="s-q">
+  <div class="dots" id="dots"></div>
+  <div class="q" id="q"></div>
+  <div class="opts" id="opts"></div>
+  <div class="msg" id="msg"></div>
+ </div>
+
+ <div class="screen" id="s-done">
+  <div class="pic bounce" style="font-size:90px">🎉</div>
+  <div class="big" style="font-size:44px;text-shadow:none">Well done!</div>
+  <svg id="ribbon" viewBox="0 0 200 240" width="230" height="276">
+   <path d="M55 150 L30 235 L70 215 L90 238 L105 150Z" fill="#e8453c"/>
+   <path d="M145 150 L170 235 L130 215 L110 238 L95 150Z" fill="#c4322a"/>
+   <circle cx="100" cy="95" r="82" fill="#ffd23f" stroke="#f0a500" stroke-width="8"/>
+   <circle cx="100" cy="95" r="62" fill="#fff3b0" stroke="#f0a500" stroke-width="3"/>
+   <text x="100" y="92" text-anchor="middle" font-size="46" font-weight="900" fill="#e8453c" font-family="Arial">ABC</text>
+   <text x="100" y="125" text-anchor="middle" font-size="30">⭐⭐⭐</text>
+  </svg>
+  <div class="ar">أحسنت! جمعت ٣ نجوم</div>
+  <button class="btn" id="again">Play again 🔁</button>
+ </div>
+</div>
+<script>
+const DATA=[
+ {L:'A',w:'Apple',e:'🍎',ar:'تفاحة'},
+ {L:'B',w:'Ball',e:'⚽',ar:'كرة'},
+ {L:'C',w:'Cat',e:'🐱',ar:'قطة'}];
+let ctx=null,muted=false,idx=0,step=0,stars=0,locked=false;
+const $=id=>document.getElementById(id);
+function ac(){try{if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume()}catch(e){}return ctx}
+function tone(f,t0,d,type='sine',v=.2){const c=ac();if(!c||muted)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;o.connect(g);g.connect(c.destination);const t=c.currentTime+t0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.05)}
+function clap(t0,n){const c=ac();if(!c||muted)return;for(let i=0;i<n;i++){const len=c.sampleRate*.06,b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);for(let k=0;k<len;k++)d[k]=(Math.random()*2-1)*Math.pow(1-k/len,3);const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=1800+Math.random()*1500;const g=c.createGain();g.gain.value=.5;s.connect(f);f.connect(g);g.connect(c.destination);s.start(c.currentTime+t0+i*.08+Math.random()*.05)}}
+function cheer(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.3,'triangle',.22));clap(.3,18)}
+function oops(){tone(330,0,.3,'sine',.12);tone(262,.18,.4,'sine',.1)}
+function fanfare(){[523,523,523,659,784,659,784,1047].forEach((f,i)=>tone(f,i*.16,.3,'triangle',.22));clap(1.3,40)}
+function say(t){if(muted)return;try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.8;s.speak(u)}catch(e){}}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('show'));$(id).classList.add('show')}
+function confetti(n=24){const a=['⭐','🎉','✨','🌟','🎈'];for(let i=0;i<n;i++){const d=document.createElement('div');d.className='conf';d.textContent=a[i%a.length];d.style.left=Math.random()*95+'vw';d.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
+function setStars(){[...$('stars').children].forEach((s,i)=>s.classList.toggle('on',i<stars))}
+function intro(){const d=DATA[idx];step=0;$('i-letter').textContent=d.L+' '+d.L.toLowerCase();$('i-pic').textContent=d.e;$('i-word').textContent=d.L+' is for '+d.w;$('i-ar').textContent=d.ar;show('s-intro');$('i-pic').classList.remove('pop');void $('i-pic').offsetWidth;$('i-pic').classList.add('pop');setTimeout(()=>say(d.L+'. '+d.L+' is for '+d.w),300)}
+function shuffle(a){return a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
+function question(){const d=DATA[idx];locked=false;$('msg').textContent='';
+ const dots=$('dots');dots.innerHTML='<i></i><i></i>';[...dots.children].forEach((x,i)=>x.classList.toggle('on',i<step));
+ const o=$('opts');o.innerHTML='';let items;
+ if(step===0){$('q').textContent='Which one starts with '+d.L+'?';setTimeout(()=>say('Which one starts with '+d.L),200);
+  items=shuffle(DATA).map(x=>({ok:x===d,html:'<span class="e">'+x.e+'</span><span class="t">'+x.w+'</span>',say:x.w}))}
+ else{$('q').textContent=d.e+' '+d.w+' starts with…';setTimeout(()=>say(d.w+' starts with which letter'),200);
+  items=shuffle(DATA).map(x=>({ok:x===d,html:'<span class="L">'+x.L+'</span>',say:x.L}))}
+ items.forEach(it=>{const b=document.createElement('button');b.className='opt';b.innerHTML=it.html;b.onclick=()=>pick(b,it);o.appendChild(b)});show('s-q')}
+function pick(b,it){if(locked)return;ac();
+ if(it.ok){locked=true;b.classList.add('good','pop');$('msg').textContent='Great job! 🎉';cheer();confetti();say('Great job');
+  setTimeout(()=>{step++;if(step<2)question();else{stars++;setStars();idx++;if(idx<DATA.length){show('s-intro');intro()}else{finish()}}},2200)}
+ else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('msg').textContent='Try again 💛';oops();say(it.say)}}
+function finish(){show('s-done');fanfare();confetti(50);setTimeout(()=>say('Well done! You got three stars'),1200)}
+$('start').onclick=()=>{ac();idx=0;stars=0;setStars();intro()};
+$('go').onclick=()=>{ac();question()};
+$('hear').onclick=()=>{ac();const d=DATA[idx];say(d.L+'. '+d.L+' is for '+d.w)};
+$('again').onclick=()=>{ac();idx=0;stars=0;setStars();intro()};
+$('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔇':'🔊';if(muted)try{speechSynthesis.cancel()}catch(e){}};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+document.addEventListener('gesturestart',e=>e.preventDefault());
+</script></body></html>
