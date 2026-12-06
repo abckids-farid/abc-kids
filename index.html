@@ -48,6 +48,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:"Arial Rounded MT Bol
  <div class="top"><button class="mute" id="mute" aria-label="sound">🔊</button><div class="stars" id="stars"><span>⭐</span><span>⭐</span><span>⭐</span></div></div>
 
  <div class="screen show" id="s-home">
+  <div style="position:fixed;bottom:6px;left:0;right:0;text-align:center;font-size:12px;color:#aaa">v4 · recorded voice (mp3)</div>
   <div class="pic bounce">🦁</div>
   <div class="big" style="font-size:64px;text-shadow:0 4px 0 #f6b3ae">ABC Kids</div>
   <div class="ar">تعلّم الحروف الإنجليزية</div>
@@ -126,6 +127,6 @@ $('go').onclick=()=>{ac();question()};
 $('hear').onclick=()=>{ac();say([DATA[idx].L.toLowerCase()+'_phrase'])};
 $('again').onclick=()=>{ac();idx=0;stars=0;setStars();intro()};
 $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔇':'🔊';if(muted)stopVoice()};
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}});navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}
 document.addEventListener('gesturestart',e=>e.preventDefault());
 </script></body></html>
