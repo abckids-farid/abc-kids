@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مولّد أكواد الاشتراك · English with Farid</title>
+<style>
+:root{--bg:#FAF7F3;--card:#fff;--line:rgba(26,17,8,.10);--ac:#FF6A2B;--ac-ink:#C2410C;--txt:#191411;--mut:#6F665D;--s1:#F2EDE6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:'Cairo','Segoe UI',system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:620px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:22px;font-weight:900;margin:0 0 4px}
+.sub{font-size:13px;color:var(--mut);font-weight:600;margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin-bottom:16px;box-shadow:0 20px 50px -40px rgba(26,17,8,.6)}
+label{display:block;font-size:12.5px;font-weight:800;color:var(--mut);margin-bottom:8px}
+input{width:100%;border:1.5px solid var(--line);border-radius:16px;padding:14px;font-family:ui-monospace,Menlo,Consolas,monospace;
+ font-size:17px;font-weight:700;letter-spacing:.06em;background:var(--s1);color:var(--txt);direction:ltr;text-align:center}
+input:focus{outline:none;border-color:var(--ac);background:#fff;box-shadow:0 0 0 4px rgba(255,106,43,.13)}
+.row{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.norm{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--mut);direction:ltr}
+.btn{border:0;border-radius:14px;background:var(--ac);color:#150800;font-weight:900;font-size:14px;padding:12px 18px;cursor:pointer;font-family:inherit}
+.btn.ghost{background:var(--s1);color:var(--txt);border:1px solid var(--line)}
+.btn:active{transform:scale(.98)}
+.out{margin-top:14px}
+.out pre{margin:0;background:#16110D;color:#FFD9C2;border-radius:14px;padding:14px;font-family:ui-monospace,Menlo,Consolas,monospace;
+ font-size:13px;white-space:pre-wrap;word-break:break-all;direction:ltr;text-align:left;min-height:24px}
+.hint{font-size:12px;color:var(--mut);font-weight:600;margin:10px 0 0}
+ol{padding-inline-start:20px;margin:8px 0 0}
+li{font-size:12.5px;color:#4B433B;margin-bottom:6px}
+code{background:var(--s1);border-radius:6px;padding:1px 6px;font-size:12px;direction:ltr;display:inline-block}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-size:12.5px}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:start}
+th{font-size:11px;color:var(--mut)}
+td.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;direction:ltr;word-break:break-all}
+.toast{position:fixed;inset-inline:0;bottom:18px;text-align:center;pointer-events:none;opacity:0;transition:opacity .2s}
+.toast.on{opacity:1}
+.toast span{background:#16110D;color:#fff;font-size:13px;font-weight:800;padding:10px 18px;border-radius:999px}
+.foot{margin-top:24px;text-align:center;font-size:11.5px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <h1>مولّد أكواد الاشتراك</h1>
+ <p class="sub">اكتب الكود اللي عايز تديه للطالب، وخد السطر اللي بيطلع وحطه في <code>CODE_HASHES</code> جوه <code>index.html</code>. الملف ده بيشتغل على جهازك من غير إنترنت، والكود نفسه مش بيتبعت لأي حتة.</p>
+
+ <div class="card">
+  <label for="code">الكود الجديد</label>
+  <input id="code" type="text" placeholder="FARID-2026-001" autocomplete="off" spellcheck="false" autocapitalize="characters">
+  <div class="row"><span class="norm" id="norm">—</span></div>
+  <div class="out">
+   <label>السطر الجاهز (انسخه وحطه في CODE_HASHES)</label>
+   <pre id="line">—</pre>
+  </div>
+  <div class="row">
+   <button class="btn" id="copy">انسخ السطر</button>
+   <button class="btn ghost" id="add">ضيفه للستة تحت</button>
+   <button class="btn ghost" id="clear">امسح</button>
+  </div>
+  <p class="hint">الحروف الكبيرة والصغيرة، والمسافات والشرط (-)، مش بتفرق: <code>farid 2026 001</code> = <code>FARID-2026-001</code>.</p>
+ </div>
+
+ <div class="card">
+  <label>اللي عملته في الجلسة دي</label>
+  <table><thead><tr><th>الكود</th><th>السطر</th></tr></thead><tbody id="rows"><tr><td colspan="2" style="color:#9A9086">لسه فاضي</td></tr></tbody></table>
+  <div class="row"><button class="btn ghost" id="copyAll">انسخ كل السطور</button></div>
+ </div>
+
+ <div class="card">
+  <label>طريقة الإضافة</label>
+  <ol>
+   <li>اكتب الكود فوق، وانسخ السطر اللي بيطلع (شكله كده: <code>'a1b2c3…',</code>).</li>
+   <li>افتح <code>index.html</code> ودوّر على <code>const CODE_HASHES = [</code>.</li>
+   <li>حط السطر في سطر جديد جوه الأقواس، وخليه قبله فاصلة زي باقي السطور.</li>
+   <li>احفظ. كده الكود بقى شغال على كل الأجهزة، والكود القديم لسه شغال.</li>
+  </ol>
+  <p class="hint">لو مش عارف تعمل الخطوات دي، ابعت الكود لمستر فريد وهو يحطه في ثانية.</p>
+ </div>
+
+ <div class="foot">English with Farid · مولّد محلي، مفيش أي بيانات بتطلع من الجهاز</div>
+</div>
+<div class="toast" id="toast"><span id="toastTxt"></span></div>
+
+<script>
+function sha256hex(str){
+  const bytes = new TextEncoder().encode(str);
+  const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+   0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+   0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+   0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+   0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+   0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+   0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+   0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const l = bytes.length, bitLen = l * 8;
+  const buf = new Uint8Array((((l + 8) >> 6) + 1) << 6);
+  buf.set(bytes); buf[l] = 0x80;
+  const dv = new DataView(buf.buffer);
+  dv.setUint32(buf.length - 4, bitLen >>> 0);
+  dv.setUint32(buf.length - 8, Math.floor(bitLen / 4294967296) >>> 0);
+  const w = new Uint32Array(64);
+  const rr = (x, n) => (x >>> n) | (x << (32 - n));
+  for (let i = 0; i < buf.length; i += 64) {
+    for (let t = 0; t < 16; t++) w[t] = dv.getUint32(i + t * 4);
+    for (let t = 16; t < 64; t++) {
+      const a15 = w[t - 15], a2 = w[t - 2];
+      const s0 = rr(a15, 7) ^ rr(a15, 18) ^ (a15 >>> 3);
+      const s1 = rr(a2, 17) ^ rr(a2, 19) ^ (a2 >>> 10);
+      w[t] = (w[t - 16] + s0 + w[t - 7] + s1) >>> 0;
+    }
+    let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for (let t = 0; t < 64; t++) {
+      const S1 = rr(e, 6) ^ rr(e, 11) ^ rr(e, 25);
+      const ch = (e & f) ^ (~e & g);
+      const t1 = (h + S1 + ch + K[t] + w[t]) >>> 0;
+      const S0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22);
+      const mj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + mj) >>> 0;
+      h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+    H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+  }
+  return H.map(x => x.toString(16).padStart(8, '0')).join('');
+}
+function normCode(s){ return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+
+const $ = id => document.getElementById(id);
+let current = { code: '', line: '' };
+const made = [];
+
+function toast(t){
+  const el = $('toast'); $('toastTxt').textContent = t;
+  el.classList.add('on'); clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove('on'), 1500);
+}
+function copy(text, okMsg){
+  const done = () => toast(okMsg);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallback());
+  } else fallback();
+  function fallback(){
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { toast('انسخه بإيدك من فوق'); }
+    ta.remove();
+  }
+}
+function refresh(){
+  const raw = $('code').value;
+  const n = normCode(raw);
+  if (!n) {
+    $('norm').textContent = '—'; $('line').textContent = '—';
+    current = { code: '', line: '' };
+    return;
+  }
+  const h = sha256hex(n);
+  $('norm').textContent = 'الكود بعد التنضيف: ' + n;
+  $('line').textContent = "'" + h + "',";
+  current = { code: n, line: "'" + h + "'," };
+}
+function render(){
+  const tb = $('rows');
+  if (!made.length) { tb.innerHTML = '<tr><td colspan="2" style="color:#9A9086">لسه فاضي</td></tr>'; return; }
+  tb.innerHTML = made.map(r => '<tr><td class="mono">' + r.code + '</td><td class="mono">' + r.line.replace(/</g,'&lt;') + '</td></tr>').join('');
+}
+$('code').addEventListener('input', refresh);
+$('copy').onclick = () => current.line ? copy(current.line, 'اتنسخ ✅') : toast('اكتب كود الأول');
+$('add').onclick = () => {
+  if (!current.line) return toast('اكتب كود الأول');
+  if (made.some(r => r.line === current.line)) return toast('الكود ده متضاف خلاص');
+  made.push(current); render(); toast('اتضاف للستة');
+};
+$('copyAll').onclick = () => made.length ? copy(made.map(r => r.line).join('\n'), 'اتنسخوا كلهم ✅') : toast('لسه مفيش حاجة');
+$('clear').onclick = () => { $('code').value = ''; refresh(); $('code').focus(); };
+refresh(); render();
+</script>
+</body>
+</html>
