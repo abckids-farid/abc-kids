@@ -454,7 +454,7 @@ function pick(b,it){
  if(it.ok){
   locked=true;b.classList.add('ok');$('opts').classList.add('done');
   $('fb').className='fb ok';$('fb').textContent='برافو عليك!';
-  cheer();confetti();say(['praise'],450);
+  cheer();confetti();
   setTimeout(()=>{step++;if(step<2)question();else doneLevel()},2200);
  }else{
   b.classList.remove('no');void b.offsetWidth;b.classList.add('no');
