@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>عداد الفتحات · English with Farid</title>
+<link rel="icon" href="icon-512.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#FAF7F3">
+<style>
+@font-face{font-family:'Cairo';src:url('fonts/cairo-arabic.woff2') format('woff2');font-weight:200 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Cairo';src:url('fonts/cairo-latin.woff2') format('woff2');font-weight:200 900;font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:'Inter';src:url('fonts/inter-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Midate';src:url('fonts/midate.ttf') format('truetype');font-display:swap}
+:root{--bg:#FAF7F3;--card:#fff;--line:rgba(26,17,8,.10);--ac:#FF6A2B;--ac-ink:#C2410C;--txt:#191411;--mut:#6F665D;--s1:#F2EDE6;--gd:#1B8A4B;--rd:#C0281F}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Cairo',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:470px;margin:0 auto;min-height:100dvh;padding:calc(34px + env(safe-area-inset-top)) 20px calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:32px;padding:28px 22px 22px;text-align:center;position:relative;overflow:hidden;box-shadow:0 30px 70px -42px rgba(26,17,8,.55)}
+.card:before{content:"";position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:270px;height:190px;background:radial-gradient(closest-side,rgba(255,106,43,.17),transparent 72%);pointer-events:none}
+.logo{width:58px;height:58px;border-radius:19px;background:#16110D;display:grid;place-items:center;margin:0 auto 14px;font-family:'Inter';font-weight:900;font-size:21px;color:var(--ac);position:relative;box-shadow:0 16px 30px -20px rgba(22,17,13,.9);user-select:none}
+h1{margin:0 0 14px;font-size:20px;font-weight:900;letter-spacing:-.01em;position:relative}
+.num{font-family:'Inter';font-weight:900;font-size:64px;line-height:1;letter-spacing:-.04em;color:var(--ac-ink);position:relative;min-height:64px}
+.num.wait{color:#D9CFC4}
+.lbl{margin-top:6px;font-size:13px;font-weight:700;color:var(--mut)}
+.msg{min-height:20px;margin-top:16px;font-size:12.5px;font-weight:700;color:var(--mut);line-height:1.7}
+.msg.ok{color:var(--gd)}
+.msg.bad{color:var(--rd)}
+button{width:100%;border:0;border-radius:18px;background:var(--ac);color:#150800;font-size:15px;font-weight:900;padding:15px;margin-top:16px;font-family:inherit;box-shadow:0 16px 30px -18px rgba(240,78,16,.9);cursor:pointer}
+button:active{transform:scale(.975)}
+button[disabled]{opacity:.55;pointer-events:none}
+.note{margin-top:16px;padding-top:15px;border-top:1px solid var(--line);font-size:12px;font-weight:600;color:#7A6E62;line-height:1.85;text-align:start}
+.foot{margin-top:20px;text-align:center}
+.foot a{display:inline-block;font-size:13px;font-weight:800;color:var(--ac-ink);text-decoration:none;border-bottom:1px solid rgba(194,65,12,.35);padding-bottom:2px}
+.sig{margin-top:14px;font-family:'Midate',serif;font-size:18px;color:var(--ac-ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="card">
+  <div class="logo">Aa</div>
+  <h1>كام واحد فتح التطبيق بكود؟</h1>
+  <div class="num wait" id="num">…</div>
+  <div class="lbl">مرة فتح بكود</div>
+  <div class="msg" id="msg">بنجيب الرقم…</div>
+  <button id="again">حدّث الرقم</button>
+  <div class="note">الرقم ده تقريبي. مانع الإعلانات، ومسح بيانات المتصفح، والشخص اللي بيفتح من تليفونين، كلهم بيغيّروا الرقم. والكود الواحد مش مربوط بشخص معيّن.</div>
+ </div>
+ <div class="foot">
+  <a href="./index.html">افتح التطبيق</a>
+  <div class="sig">English with Farid</div>
+ </div>
+</div>
+<script>
+/* العدّاد الأساسي: نفس اللي في index.html (مفيش تغيير في الاسم ولا المفتاح) */
+var PRIMARY  = 'https://abacus.jasoncameron.dev/get/abckids-farid/abc-kids-unlocks';
+/* عدّاد احتياطي: بيتقرأ بس لو الأساسي فشل أو خد وقت زيادة */
+var FALLBACK = 'https://countapi.mileshilliard.com/api/v1/get/abckids_farid_unlocks_v1';
+
+var TIMEOUT_PRIMARY = 5000;
+var TIMEOUT_FALLBACK = 4500;
+var SLOW_HINT_AT = 2500;
+
+function $(id){ return document.getElementById(id); }
+
+/* بيرجع JSON، أو بيرفض بعد ms */
+function getJson(url, ms, allow404){
+  return new Promise(function(resolve, reject){
+    var done = false;
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    function finish(fn, arg){ if(done) return; done = true; clearTimeout(timer); fn(arg); }
+    var timer = setTimeout(function(){
+      if (ctrl) { try { ctrl.abort(); } catch(e){} }
+      finish(reject, new Error('timeout'));
+    }, ms);
+    var opts = {cache: 'no-store'};
+    if (ctrl) opts.signal = ctrl.signal;
+    fetch(url, opts)
+      .then(function(r){
+        if (r.status === 404 && allow404) return {value: 0};
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function(d){ finish(resolve, d); })
+      .catch(function(e){ finish(reject, e); });
+  });
+}
+
+function toNumber(d){
+  if (!d) return null;
+  if (typeof d.error === 'string' && /not found/i.test(d.error)) return 0;
+  var v = d.value;
+  if (typeof v === 'string') v = parseInt(v, 10);
+  return (typeof v === 'number' && isFinite(v) && v >= 0) ? v : null;
+}
+
+function setNum(text, waiting){
+  var n = $('num');
+  n.textContent = text;
+  n.className = 'num' + (waiting ? ' wait' : '');
+}
+function setMsg(text, cls){
+  var m = $('msg');
+  m.textContent = text;
+  m.className = 'msg' + (cls ? ' ' + cls : '');
+}
+
+var busy = false;
+function load(){
+  if (busy) return;
+  busy = true;
+  $('again').disabled = true;
+  setNum('…', true);
+  setMsg('بنجيب الرقم…');
+
+  var slow = setTimeout(function(){
+    if (busy) setMsg('بياخد وقت شوية…');
+  }, SLOW_HINT_AT);
+
+  getJson(PRIMARY, TIMEOUT_PRIMARY, false)
+    .then(function(d){
+      var v = toNumber(d);
+      if (v === null) throw new Error('bad payload');
+      return v;
+    })
+    .catch(function(){
+      /* الأساسي فشل أو بطّأ: بنجيب الرقم من الاحتياطي */
+      return getJson(FALLBACK, TIMEOUT_FALLBACK, true).then(function(d){
+        var v = toNumber(d);
+        if (v === null) throw new Error('bad payload');
+        return v;
+      });
+    })
+    .then(function(v){
+      clearTimeout(slow); busy = false; $('again').disabled = false;
+      setNum(v.toLocaleString('en-US'), false);
+      setMsg('آخر تحديث ' + new Date().toLocaleTimeString('ar-EG', {hour: '2-digit', minute: '2-digit'}), 'ok');
+    })
+    .catch(function(){
+      clearTimeout(slow); busy = false; $('again').disabled = false;
+      setNum('—', true);
+      setMsg('بطيء شوية، جرّب تاني', 'bad');
+    });
+}
+
+$('again').addEventListener('click', load);
+load();
+</script>
+</body>
+</html>
