@@ -280,7 +280,7 @@ img{-webkit-user-drag:none}
   <div class="setlist" id="grid"></div>
   <div class="cta"><button class="btn" id="startBtn">ابدأ من الأول ▶</button></div>
   <div class="foot">
-   <div class="ver">v10</div>
+   <div class="ver">v11</div>
    <div class="rule"></div>
    <div class="sig">English with Farid</div>
   </div>
@@ -340,12 +340,12 @@ img{-webkit-user-drag:none}
 /* ==========================================================================
    بوابة الكود (Paywall)
    --------------------------------------------------------------------------
-   • عايز تقفل البوابة خالص؟ خلي PAYWALL_ENABLED = false
+   • البوابة متقفلة دلوقتي: PAYWALL_ENABLED = false. عايز تشغّلها تاني؟ خليها true.
    • عايز تضيف كود جديد؟ افتح tools/hash-generator.html واكتب الكود هناك،
      وخد السطر اللي بيطلع وحطه في CODE_HASHES تحت.
    • الأكواد نفسها مش مكتوبة في الموقع، الهاش بتاعها بس.
    ========================================================================== */
-const PAYWALL_ENABLED = true;
+const PAYWALL_ENABLED = false;
 
 const CODE_HASHES = [
   '862d3b2fc124344915316179de9df902c1b838dae25a396b1f5957f14b688364'  /* demo */
@@ -354,9 +354,9 @@ const CODE_HASHES = [
 const UNLOCK_KEY = 'abckids_unlock_v1';
 
 /* ---------- عدّاد الفتحات (اختياري) ----------
-   بيتبعت ping واحد بس لما الكود يتقبل، ومرة واحدة في اليوم للجهاز.
+   بيتبعت ping واحد بس لأول مرة الجهاز يفتح فيها التطبيق، وبعد كده خلاص.
    مفيش أي بيانات شخصية بتطلع: مش بنبعت غير الطلب نفسه (زيادة ١).
-   معرّف الجهاز (عشوائي) والتاريخ بيتخزنوا على التليفون بس.
+   معرّف الجهاز (عشوائي) وعلامة "اتعدّ" بيتخزنوا على التليفون بس.
    لو الخدمة وقعت، التطبيق شغال عادي ومفيش حاجة بتستنى. */
 const COUNTER_URL = 'https://abacus.jasoncameron.dev';
 const COUNTER_NS  = 'abckids-farid';
@@ -365,7 +365,8 @@ const COUNTER_KEY = 'abc-kids-unlocks';
 const FALLBACK_URL = 'https://countapi.mileshilliard.com';
 const FALLBACK_KEY = 'abckids_farid_unlocks_v1';
 const INSTALL_KEY = 'abckids_install_v1';
-const PING_DAY_KEY = 'abckids_ping_day_v1';
+const COUNTED_KEY = 'abckids_counted_v1';      /* علامة إن الجهاز ده اتعدّ خلاص */
+const PING_DAY_KEY = 'abckids_ping_day_v1';    /* من النسخة القديمة: أي جهاز عنده المفتاح ده اتعدّ قبل كده */
 
 function installId(){
   try{
@@ -380,13 +381,15 @@ function installId(){
     return id;
   } catch (e) { return ''; }
 }
-function pingUnlock(){
+function pingOpen(){
   if (!COUNTER_NS || !COUNTER_KEY) return;
-  const d = new Date();
-  const day = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
   try {
-    if (localStorage.getItem(PING_DAY_KEY) === day) return;   /* النهاردة اتحسب خلاص على الجهاز ده */
-    localStorage.setItem(PING_DAY_KEY, day);
+    if (localStorage.getItem(COUNTED_KEY)) return;              /* الجهاز ده اتعدّ خلاص، مهما فتح تاني */
+    if (localStorage.getItem(PING_DAY_KEY)) {                   /* كان متعدّد في النسخة القديمة */
+      localStorage.setItem(COUNTED_KEY, '1');
+      return;
+    }
+    localStorage.setItem(COUNTED_KEY, '1');
   } catch (e) {}
   installId();
   const urls = [
@@ -491,7 +494,6 @@ function tryUnlock(){
   const h = sha256hex(code);
   if (CODE_HASHES.indexOf(h) >= 0) {
     saveUnlock(h);
-    pingUnlock();   /* عدّاد: مرة واحدة في اليوم للجهاز، ومش بيوقف أي حاجة */
     lockMsg('تمام ✅ التطبيق اتفتح', 'ok');
     if (inp) inp.classList.remove('bad');
     if (btn) btn.disabled = true;
@@ -509,6 +511,7 @@ function tryUnlock(){
 
 /* ---------- أول ما الصفحة تفتح: البوابة قبل أي حاجة ---------- */
 (function gate(){
+  pingOpen();   /* عدّاد: مرة واحدة في اليوم للجهاز، ومش بيوقف أي حاجة */
   if (isUnlocked()) return;
   const w = document.getElementById('s-welcome'), l = document.getElementById('s-lock');
   if (w) w.classList.remove('on');
